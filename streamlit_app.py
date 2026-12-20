@@ -16,9 +16,10 @@ The toolkit itself has zero runtime dependencies; only this demo UI needs stream
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import streamlit as st
 
@@ -48,8 +49,10 @@ def convert_prose_text(convert_prose, scene_filename: str, prose_text: str):
     (resolved speakers, unknown speakers, scene/line counts).
     """
     safe_name = scene_filename.strip() or "user_scene.md"
-    if not safe_name.endswith(".md"):
+    if not safe_name.lower().endswith(".md"):
         safe_name += ".md"
+    if not re.fullmatch(r"[\w][\w .-]*\.md", safe_name, re.IGNORECASE) or PureWindowsPath(safe_name).is_reserved():
+        raise ValueError("Enter a scene name such as first_watch.md, using letters, numbers, spaces, hyphens or underscores.")
     with tempfile.TemporaryDirectory() as tmp:
         # parent dir name becomes the act segment of the scene id
         act_dir = Path(tmp) / "act1"
@@ -80,7 +83,7 @@ except Exception as exc:  # pragma: no cover - surfaced in the UI
     st.error(f"Could not load the converter toolkit: {exc}")
     st.stop()
 
-prose_files = sorted(PROSE_ACT1.glob("*.md")) if PROSE_ACT1.is_dir() else []
+prose_files = sorted(PROSE_ACT1.glob("[0-9]*.md")) if PROSE_ACT1.is_dir() else []
 
 tab_convert, tab_play, tab_about = st.tabs(
     ["Convert prose → Ren'Py", "Write your own → convert live", "What this is"]
@@ -220,10 +223,7 @@ with tab_play:
             st.download_button(
                 "Download .rpy",
                 data=user_rpy,
-                file_name=(scene_filename.strip() or "my_scene").replace(
-                    ".md", ""
-                )
-                + ".rpy",
+                file_name=user_converter.all_scene_ids[0] + ".rpy",
                 mime="text/plain",
                 key="user_download",
             )

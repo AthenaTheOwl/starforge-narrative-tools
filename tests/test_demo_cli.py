@@ -31,6 +31,8 @@ def test_demo_stdout_contains_header() -> None:
 
     assert result.returncode == 0, result.stderr
     assert "capability demo" in result.stdout
+    assert "Released Act 1 chapters:          65" in result.stdout
+    assert "act1_combined.md" not in result.stdout
 
 
 def test_demo_survives_narrow_encoding() -> None:

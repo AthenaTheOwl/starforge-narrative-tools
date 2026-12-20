@@ -10,6 +10,8 @@ So the prose is the source and the script is generated. This repo holds the conv
 
 ## Try it
 
+Read the [prologue manuscript](prose/act1/00_prologue_floors_not_thrones.md) in the browser, or [pick any released chapter](prose/act1/). The converter’s first example below shows what happens to the prologue’s opening form.
+
 One command, no arguments, no setup. It converts every released chapter in memory and prints the tally — it writes nothing:
 
 ```powershell
@@ -17,17 +19,16 @@ python tools\demo.py
 ```
 
 ```
-Released Act 1 prose files found: 66
+Released Act 1 chapters:          65
 Speakers mapped in converter:     39
 
   00_prologue_floors_not_thrones.md                 468 md lines ->  264 rpy lines
   01_cinder_hours.md                                455 md lines ->  263 rpy lines
   ...
   20_the_receipt.md                                1884 md lines -> 1198 rpy lines
-  act1_combined.md                                 23866 md lines -> 14817 rpy lines
 
 ----------------------------------------------------------------------
-  TOTAL: 47473 prose lines -> 29502 generated Ren'Py lines
+  TOTAL: 23607 prose lines -> 14685 generated Ren'Py lines
 ----------------------------------------------------------------------
 
 Sample generated Ren'Py (first 18 lines of 00_prologue_floors_not_thrones.md):
@@ -43,7 +44,7 @@ Sample generated Ren'Py (first 18 lines of 00_prologue_floors_not_thrones.md):
   |     elia "{i}[[into comm, not breaking stride]]{/i} Waffle. Report."
 ```
 
-The 66 files are the 65 chapters plus `act1_combined.md`, a single-file compilation of those same chapters, so the demo's total counts every chapter twice. The chapters alone (the total minus the `act1_combined.md` row) are 23,607 prose lines in, 14,685 generated script lines out. None of those output lines are checked in — they're produced fresh every run, which is the whole point of keeping the prose as the source.
+Each of the 65 chapters contributes once to the displayed total. The [combined manuscript](prose/act1/act1_combined.md) is available for continuous reading. The demo generates every script line afresh from the individual chapter files.
 
 ## Live demo
 

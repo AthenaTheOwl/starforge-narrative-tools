@@ -49,8 +49,8 @@ def main() -> int:
         return 1
 
     convert_prose = _load("convert_prose")
-    prose_files = sorted(PROSE_ACT1.glob("*.md"))
-    print(f"Released Act 1 prose files found: {len(prose_files)}")
+    prose_files = sorted(PROSE_ACT1.glob("[0-9]*.md"))
+    print(f"Released Act 1 chapters:          {len(prose_files)}")
     print(f"Speakers mapped in converter:     {len(convert_prose.SPEAKER_MAP)}")
     print()
 
@@ -74,7 +74,7 @@ def main() -> int:
     print("-" * 70)
 
     # Show a small slice of generated output for the first chapter.
-    sample = converter_sample = convert_prose.ProseConverter().convert_file(
+    sample = convert_prose.ProseConverter().convert_file(
         str(prose_files[0])
     )
     print(f"\nSample generated Ren'Py (first 18 lines of {prose_files[0].name}):\n")
