@@ -1,4 +1,4 @@
-# Verification scope — October 18, 2026
+# Verification scope: October 18, 2026
 
 The current public Act 1 source was checked without changing prose or
 regenerating any published adaptation. `python tools/check_release.py`
