@@ -1,18 +1,18 @@
 # starforge-narrative-tools
 
-The prologue opens on a form. GUILD CONCORD - FORM 7-DELTA: vessel boarded, casualties 0 (crew) / 4 (hostile, non-fatal), coffee machine status unchanged, the rest redacted. That paragraph is markdown in this repo. By the time the converter is done with it, it's a Ren'Py label with a speaker, color tags, and a pause — engine-ready, generated, do-not-edit-by-hand. This repo is the machine that does that, to all 65 chapters at once.
+The prologue opens on a form. GUILD CONCORD - FORM 7-DELTA: vessel boarded, casualties 0 (crew) / 4 (hostile, non-fatal), coffee machine status unchanged, the rest redacted. That paragraph is markdown in this repo. By the time the converter is done with it, it's a Ren'Py label with a speaker, color tags, and a pause: engine-ready, generated, do-not-edit-by-hand. This repo is the machine that does that, to all 65 chapters at once.
 
 ## What it does
 
-[Starforge Canticles](https://www.royalroad.com/fiction/149065/starforge-canticles) is a serialized novel I publish chapter-by-chapter on Royal Road. The novel is also becoming a game, and a game wants the prose as script — speakers tagged, formatting translated, every chapter labeled — not as paragraphs. Doing that by hand once is fine. Doing it again every time a chapter changes is how a passion project quietly dies.
+[Starforge Canticles](https://www.royalroad.com/fiction/149065/starforge-canticles) is a serialized novel I publish chapter-by-chapter on Royal Road. The novel is also becoming a game, and a game wants the prose as script (speakers tagged, formatting translated, every chapter labeled), not as paragraphs. Doing that by hand once is fine. Doing it again every time a chapter changes is how a passion project quietly dies.
 
-So the prose is the source and the script is generated. This repo holds the converter, the speaker map (39 of them), the validation gates, and the release boundary. The converter reads authored markdown and writes Ren'Py the engine can run. The gates check the result. And the release boundary is the load-bearing part: active writing happens in a private workshop, and this public copy ships only the material that's already published — released Act 1, nothing from later, no compiled engine junk, no half-written future. The repo can't leak the next chapter because the next chapter was never copied in.
+So the prose is the source and the script is generated. This repo holds the converter, the speaker map (39 of them), the validation gates, and the release boundary. The converter reads authored markdown and writes Ren'Py the engine can run. The gates check the result. And the release boundary is the load-bearing part: active writing happens in a private workshop, and this public copy ships only the material that's already published: released Act 1, nothing from later, no compiled engine junk, no half-written future. The repo can't leak the next chapter because the next chapter was never copied in.
 
 ## Try it
 
 Read the [prologue manuscript](prose/act1/00_prologue_floors_not_thrones.md) in the browser, or [pick any released chapter](prose/act1/). The converter’s first example below shows what happens to the prologue’s opening form.
 
-One command, no arguments, no setup. It converts every released chapter in memory and prints the tally — it writes nothing:
+One command, no arguments, no setup. It converts every released chapter in memory and prints the tally. It writes nothing:
 
 ```powershell
 python tools\demo.py
@@ -63,10 +63,10 @@ Deploy on Streamlit Community Cloud: repo `AthenaTheOwl/starforge-narrative-tool
 
 This repo owns the conversion and validation. The playable builds live next door, each a different shape for the same Act 1 prose:
 
-- [starforge-renpy-demo](https://github.com/AthenaTheOwl/starforge-renpy-demo) — the Act 1 Ren'Py narrative demo, the format this converter targets.
-- [starforge-rpg-prototype](https://github.com/AthenaTheOwl/starforge-rpg-prototype) — the Act 1 Godot RPG prototype.
-- [starforge-twine-demo](https://github.com/AthenaTheOwl/starforge-twine-demo) — the same chapters as a single-HTML Twine/SugarCube demo.
-- [starforge-choicescript-demo](https://github.com/AthenaTheOwl/starforge-choicescript-demo) — a stat-forward ChoiceScript cut.
+- [starforge-renpy-demo](https://github.com/AthenaTheOwl/starforge-renpy-demo): the Act 1 Ren'Py narrative demo, the format this converter targets.
+- [starforge-rpg-prototype](https://github.com/AthenaTheOwl/starforge-rpg-prototype): the Act 1 Godot RPG prototype.
+- [starforge-twine-demo](https://github.com/AthenaTheOwl/starforge-twine-demo): the same chapters as a single-HTML Twine/SugarCube demo.
+- [starforge-choicescript-demo](https://github.com/AthenaTheOwl/starforge-choicescript-demo): a stat-forward ChoiceScript cut.
 
 ## Validate
 
@@ -76,7 +76,7 @@ python -m compileall tools
 python tools\check_release.py
 ```
 
-`tools/check_release.py` is the deterministic release gate. It's Python-only on purpose — this repo guards source hygiene and conversion, not a playable engine, so there are no generated runtime artifacts to clean. For cluster-wide strict runs it accepts `--clean --fail-on-generated`; those flags are no-ops here, since there's nothing engine-generated to fail on. The gates are written up in `docs/deterministic-orchestration.md`.
+`tools/check_release.py` is the deterministic release gate. It's Python-only on purpose: this repo guards source hygiene and conversion, not a playable engine, so there are no generated runtime artifacts to clean. For cluster-wide strict runs it accepts `--clean --fail-on-generated`; those flags are no-ops here, since there's nothing engine-generated to fail on. The gates are written up in `docs/deterministic-orchestration.md`.
 
 ## Layout
 
